@@ -28,6 +28,7 @@
 | `state`           | string    | ObjectID                  |
 | `longitud`        | float     |                           |
 | `latitud`         | float     |                           |
+| `tours`           | array     | ObjectID                  |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
@@ -38,11 +39,16 @@
 | `id`              | integer   | not null, primary key     |
 | `tour_name`       | string    | not null,                 |
 | `images`          | array     | ObjectID                  |
+| `duration`        | int       | minutes                 |
 | `difficulty`      | string    | beginner, medium, hard, xtreme  |  
 | `terrain`         | string    | beach, mountain, dessert, urban | 
 | `capacity`        | int       | How many available resrvations  | 
 | `description`     | string    |                           |
 | `route`           | array     | [[long,lat]]              |
+| `horses`          | array     | ObjectID                  |
+| `reserved_horses` | array     | ObjectID                  |
+| `stable`          | ObjectID  | ObjectID                  |
+| `start_time`      | datetime  | not null                  |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
@@ -57,7 +63,9 @@ To be discussed
 | `image`           | array     | ObjectID                  |
 | `breed`           | string    |                           | 
 | `color`           | string    |                           |  
-| `age`             | int       |                           | 
+| `age`             | int       |                           |
+| `tours`           | array     | ObjectID                  |
+| `stable`          | ObjectID  | ObjectID                  | 
 | `description`     | string    |                           | 
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
@@ -70,7 +78,8 @@ To be discussed
 | `tour`            | string    | ObjectID                  |
 | `prefered_horse`  | string    | ObjectID                  |
 | `reservation_date`| datetime  | not null                  |
-| `reservation_time`| datetime  | not null                  |
+| `reservation__start_time`| datetime  | not null           |
+| `reservation__end_time`| datetime  | not null             |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
@@ -90,6 +99,3 @@ To be discussed
 | `description`     | string    | ObjectID                  |
 | `reviewer`        | string    | ObjectID                  |
 | `score`           | int       | Star count                |
-
-
-
